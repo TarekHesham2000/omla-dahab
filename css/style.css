@@ -1,0 +1,183 @@
+/* 1. الإعدادات الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body { 
+    font-family: 'Readex Pro', sans-serif; 
+    background: #020617; 
+    color: #f8fafc; 
+    overflow-x: hidden; 
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* 2. تأثير الزجاج (Glassmorphism) */
+.glass { 
+    background: rgba(15, 23, 42, 0.6); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+    transition: all 0.3s ease;
+}
+
+.glass:hover {
+    border-color: rgba(202, 138, 4, 0.3);
+}
+
+/* 3. التبويبات (Tabs) */
+.tab-btn {
+    color: #94a3b8;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn.active { 
+    background: #ca8a04; 
+    color: #000; 
+    font-weight: 700; 
+    box-shadow: 0 4px 20px rgba(202, 138, 4, 0.4); 
+}
+
+/* 4. نصوص ذهبية وتدرجات */
+.gold-grad {
+    background: linear-gradient(to bottom, #fde047, #ca8a04, #854d0e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hidden-section { 
+    display: none !important; 
+}
+
+/* 5. حماية الرسوم البيانية (مهم جداً للموبايل) */
+#goldMultiChart, #currencyChart {
+    width: 100% !important;
+    /* يمنع الرسم البياني من اعتراض سكرول الصفحة للأعلى والأسفل */
+    touch-action: pan-y !important; 
+    user-select: none;
+}
+
+/* منع الزوم التلقائي عند التفاعل مع الشارت */
+.apexcharts-canvas {
+    touch-action: pan-y !important;
+}
+
+/* 6. الأرقام الإنجليزية (للأسعار العالمية) */
+.english-num {
+    font-family: 'Inter', sans-serif;
+    direction: ltr;
+    unicode-bidi: bidi-override;
+}
+
+/* 7. تنسيق الجداول */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* 8. تحسين المدخلات والحاسبة */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23ca8a04'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 1rem center;
+    background-size: 1em;
+}
+
+/* 9. تأثيرات الأكورديون (الأسئلة الشائعة) */
+details summary {
+    list-style: none;
+    outline: none;
+}
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] summary span {
+    transform: rotate(45deg);
+    color: #ef4444;
+}
+
+/* 10. استجابة الموبايل */
+@media (max-width: 768px) {
+    .glass {
+        padding: 1.25rem !important;
+        border-radius: 1.5rem !important;
+    }
+    
+    .scale-105 {
+        transform: scale(1) !important; /* إلغاء التكبير في الموبايل لمنع تداخل العناصر */
+    }
+
+    h1 {
+        font-size: 1.5rem !important;
+    }
+
+    .tab-btn {
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+        font-size: 0.75rem !important;
+    }
+}
+
+/* أنيميشن للحالة اللحظية */
+.live-pulse {
+    position: relative;
+}
+
+.live-pulse::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; transform: translateY(-50%) scale(1); }
+    50% { opacity: 0.4; transform: translateY(-50%) scale(1.3); }
+    100% { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+
+---------------------------------/* 11. تحسينات إضافية */
+body { background: #020617; color: white; }
+.glass { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 24px; }
+.blog-nav { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem 0; background: rgba(2,6,23,0.9); position: sticky; top: 0; z-index: 50; }
+.nav-logo { font-weight: 700; color: #ca8a04; font-size: 1.25rem; text-decoration: none; }
+.search-input { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 0.5rem 1.5rem; color: white; width: 200px; }
+.blog-card { transition: 0.3s; overflow: hidden; }
+.blog-card:hover { transform: translateY(-5px); border-color: #ca8a04; }
+.card-img-wrapper { height: 180px; overflow: hidden; position: relative; }
+.card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; }
+.badge { position: absolute; top: 10px; right: 10px; font-size: 10px; padding: 2px 10px; border-radius: 5px; background: #ca8a04; color: black; font-weight: bold; }
+.read-more { color: #ca8a04; font-weight: bold; font-size: 14px; background: none; border: none; cursor: pointer; }
+.hidden { display: none; }
+
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: left 1rem center;
+    background-size: 1em;
+}
